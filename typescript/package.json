@@ -1,0 +1,17 @@
+{
+  "name": "typescript",
+  "version": "1.0.0",
+  "author": "Marcos Mena",
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "programacion"
+  ],
+  "scripts": {
+    "test": "echo \"No hay pruebas configuradas\""
+  },
+  "dependencies": {
+    "typescript": "^7.0.2",
+    "tsx":"4.23.15"
+  }
+}
