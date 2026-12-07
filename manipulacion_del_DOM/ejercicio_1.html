@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="ejercicio_1.js" defer></script>
+</head>
+<body>
+    <h1>Iniciar Misiones</h1>
+    <form id="formulario">
+        <input id="nombre" placeholder="nombre" type="text">
+        <select id="dimension">
+            <option value="">Selecciona</option>
+            <option value="C-137">C-137</option>
+            <option value="C-131">C-131</option>
+        </select>
+        <input id="energia" placeholder="Ingresar energia" type="number">
+        <button id="agregar" type="submit">Agregar personaje</button>
+        <button id="cancelar" type="button" hidden>Cancerlar</button>
+        <style>
+            .listo { background: green; color: white; }
+            .recuperacion { background: orange; }
+            .no-disponible { background: red; color: white; }
+        </style>
+    </form>
+    <p id="avisos"></p>
+    <p>Buscador</p>
+    <input type="text" placeholder="buscar.." id="buscador">
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>dimension</th>
+                <th>energia</th>
+                <th>estado</th>
+                <th>acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaCuerpo">
+
+        </tbody>
+    </table>
+
+    <h2>Resumen</h2>
+    <p>Total: <span id="totalPersonajes">0</span></p>
+    <p>Listos: <span id="totalListo">0</span></p>
+    <p>En recuperación: <span id="totalRecuperando">0</span></p>
+    <p>No disponibles: <span id="totalEstadoNoDisp">0</span></p>
+</body>
+</html>

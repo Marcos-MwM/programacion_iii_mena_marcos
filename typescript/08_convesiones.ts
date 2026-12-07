@@ -1,6 +1,6 @@
 const energiaRecibilida="8500";
 const recargarEnergia2:number=1500;
-
+const recargarEnergia:number=1500;
 // Convertir string a number usando parseInt
 const energiaTotal:number=parseInt(energiaRecibilida)+recargarEnergia;
 console.log(`Energía total ${energiaTotal}`);
