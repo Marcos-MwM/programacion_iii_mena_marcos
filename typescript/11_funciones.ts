@@ -24,8 +24,8 @@ const potenciaEfectiva: number = calcularPotenciaEfectiva(potenciaNominal, efici
 console.log(`Potencia efectiva: ${potenciaEfectiva} kW`);
 
 const puedeAtacar = (energia: number, consumoAtaque: number, reserva: number, temperatura: number, incremento: number): boolean => {
-    const energiaDisponible = energia - consumoAtaque - reserva;
-    return energiaDisponible >= reserva && temperatura + incremento <= 1000;
+    const energiaDisponible = energia - consumoAtaque;
+    return energiaDisponible >= reserva && temperatura + incremento <= 100;
 };
 
 const autorizadoParaAtacar: boolean = puedeAtacar(1500, 2000, 1000, 950, 50);
@@ -56,7 +56,7 @@ interface EstadoVuelo {
 
 function evaluarEstadoVuelo(estado: EstadoVuelo): string {
   const { energia, consumo, reserva, temperatura, incrementoTecnico } = estado;
-  const puedeAtacar = energia - consumo >= reserva && temperatura <= 100 + incrementoTecnico;
+  const puedeAtacar = energia - consumo >= reserva && temperatura + incrementoTecnico <= 100;
 
   if (puedeAtacar) {
     return "Vuelo seguro y listo para atacar.";
@@ -76,8 +76,8 @@ let mensajeEstado = evaluarEstadoVuelo(estadoActual);
 console.log(mensajeEstado);
 
 
-let energiaInstituto: number = 200;
-let reservaInstituto: number = 100;
+let energiaInstituto: number = 5000;
+let reservaInstituto: number = 1000;
 let energiaMazinger: number = 200;
 
 function recargarMazinger(cantidadSolicitada: number):void {
@@ -85,22 +85,22 @@ function recargarMazinger(cantidadSolicitada: number):void {
     console.log("Cantidad solicitada no válida. Debe ser un número entero positivo.");
     return;
   }else if (energiaInstituto - cantidadSolicitada < reservaInstituto){
-    console.log("No hay suficiente energía en el instituto para recargar el Mazinger.");4
+    console.log("No hay suficiente energía en el instituto para recargar el Mazinger.");
   }else{
     energiaMazinger += cantidadSolicitada;
     energiaInstituto -= cantidadSolicitada;
     console.log("Mazinger recargado con éxito.");
   }
-  console.log(`Energía en el mazinger: ${energiaInstituto}`);
-  // Lógica para recargar el Mazinger
+  console.log(`Energía de Mazinger: ${energiaMazinger}`);
+  console.log(`Energía restante en el instituto: ${energiaInstituto}`);
 }
 
 recargarMazinger(2000);
-recargarMazinger(3000);
+recargarMazinger(1000);
 
 console.table({ energiaMazinger, reservaInstituto });
 
-function calcularPotencia(potenciadorBase: number, eficiencia1: number, amplificar?: number) {
+function calcularPotencia2(potenciadorBase: number, eficiencia1: number, amplificar?: number) {
   let potenciaFinal :number = potenciadorBase * eficiencia1;
   if (amplificar) {
     potenciaFinal *= amplificar;
@@ -110,8 +110,8 @@ function calcularPotencia(potenciadorBase: number, eficiencia1: number, amplific
 
 const potenciadorBase: number= 200;
 const eficiencia1: number = 0.8;
-const potenciaConAmplificador : number = calcularPotencia(potenciadorBase, eficiencia1, 2);
-const potenciaSinAmplificador : number = calcularPotencia(potenciadorBase, eficiencia1);
+const potenciaConAmplificador : number = calcularPotencia2(potenciadorBase, eficiencia1, 2);
+const potenciaSinAmplificador : number = calcularPotencia2(potenciadorBase, eficiencia1);
 console.log(`Potencia con amplificador: ${potenciaConAmplificador}`);
 console.log(`Potencia sin amplificador: ${potenciaSinAmplificador}`);
 
