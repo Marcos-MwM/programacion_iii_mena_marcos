@@ -50,6 +50,7 @@ import { AuthModule } from './auth/auth.module';
     PostsModule,
 
     AuthModule,
+    CategoriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

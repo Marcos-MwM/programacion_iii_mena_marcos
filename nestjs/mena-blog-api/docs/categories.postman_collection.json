@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "Categories API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "host", "value": "http://localhost:3000/api" },
+    { "key": "id", "value": "PEGA-AQUI-EL-ID" }
+  ],
+  "item": [
+    {
+      "name": "1. Crear (slug automático)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Programación Web\", \"description\": \"Artículos de desarrollo\" }" },
+        "url": "{{host}}/categories"
+      }
+    },
+    {
+      "name": "2. Crear con slug explícito",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Bases de Datos\", \"slug\": \"bbdd\", \"description\": \"SQL y NoSQL\" }" },
+        "url": "{{host}}/categories"
+      }
+    },
+    {
+      "name": "3. Nombre repetido (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Programación Web\" }" },
+        "url": "{{host}}/categories"
+      }
+    },
+    {
+      "name": "4. Slug inválido (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Otra\", \"slug\": \"Con Mayúsculas Y Espacios\" }" },
+        "url": "{{host}}/categories"
+      }
+    },
+    {
+      "name": "5. Listar",
+      "request": { "method": "GET", "url": "{{host}}/categories" }
+    },
+    {
+      "name": "6. Por slug",
+      "request": { "method": "GET", "url": "{{host}}/categories/slug/programacion-web" }
+    },
+    {
+      "name": "7. Renombrar (slug se regenera)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Desarrollo Web Moderno\" }" },
+        "url": "{{host}}/categories/{{id}}"
+      }
+    },
+    {
+      "name": "8. Borrar sin posts (204)",
+      "request": { "method": "DELETE", "url": "{{host}}/categories/{{id}}" }
+    },
+    {
+      "name": "9. Borrar con posts (409)",
+      "request": { "method": "DELETE", "url": "{{host}}/categories/{{id}}" }
+    }
+  ]
+}

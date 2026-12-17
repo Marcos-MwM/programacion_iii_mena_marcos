@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Posts API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "host", "value": "http://localhost:3000/api" },
+    { "key": "categoryId", "value": "PEGA-AQUI-EL-ID-DE-CATEGORIA" },
+    { "key": "otherCategoryId", "value": "OTRO-ID-DE-CATEGORIA" },
+    { "key": "authorId", "value": "PEGA-AQUI-EL-ID-DE-USUARIO" },
+    { "key": "postId", "value": "PEGA-AQUI-EL-ID" }
+  ],
+  "item": [
+    {
+      "name": "1. Crear post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Introducción a NestJS\",\n  \"content\": \"Contenido del artículo de prueba.\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"authorId\": \"{{authorId}}\",\n  \"published\": true\n}" },
+        "url": "{{host}}/posts"
+      }
+    },
+    {
+      "name": "2. Mismo título (slug se autoincrementa)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Introducción a NestJS\",\n  \"content\": \"Otro contenido distinto aqui.\",\n  \"categoryId\": \"{{categoryId}}\"\n}" },
+        "url": "{{host}}/posts"
+      }
+    },
+    {
+      "name": "3. Categoría inexistente (404)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Un titulo cualquiera\",\n  \"content\": \"Contenido suficientemente largo\",\n  \"categoryId\": \"00000000-0000-4000-8000-000000000000\"\n}" },
+        "url": "{{host}}/posts"
+      }
+    },
+    {
+      "name": "4. categoryId no UUID (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"title\": \"Un titulo\", \"content\": \"Contenido largo aqui\", \"categoryId\": \"abc\" }" },
+        "url": "{{host}}/posts"
+      }
+    },
+    {
+      "name": "5. Enviar slug (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Un titulo\",\n  \"content\": \"Contenido largo aqui\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"slug\": \"lo-pongo-yo\"\n}" },
+        "url": "{{host}}/posts"
+      }
+    },
+    {
+      "name": "6. Listar",
+      "request": { "method": "GET", "url": "{{host}}/posts" }
+    },
+    {
+      "name": "7. Por slug",
+      "request": { "method": "GET", "url": "{{host}}/posts/slug/introduccion-a-nestjs" }
+    },
+    {
+      "name": "8. Cambiar de categoría",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"categoryId\": \"{{otherCategoryId}}\" }" },
+        "url": "{{host}}/posts/{{postId}}"
+      }
+    },
+    {
+      "name": "9. Publicar",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"published\": true }" },
+        "url": "{{host}}/posts/{{postId}}"
+      }
+    },
+    {
+      "name": "10. Borrar categoría con posts (409)",
+      "request": { "method": "DELETE", "url": "{{host}}/categories/{{categoryId}}" }
+    }
+  ]
+}
